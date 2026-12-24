@@ -185,3 +185,9 @@ cython_debug/
 
 # Project-specific outputs
 share/outputs/
+
+# Virtual environment created in the repo root
+/bin/
+/share/
+/etc/
+/pyvenv.cfg
