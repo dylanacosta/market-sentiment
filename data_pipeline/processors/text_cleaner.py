@@ -32,9 +32,12 @@ def preprocess_posts(posts: list):
     """Clean and extract keywords for each post."""
     processed = []
     for post in posts:
-        clean = clean_text(post["text"] or post["title"])
+        raw = post["text"] or post["title"]
+        clean = clean_text(raw)
         keywords = extract_keywords(clean)
-        sentiment = SENTIMENT_ANALYZER.polarity_scores(clean)
+        # Score the original text: VADER uses the punctuation, capitalization
+        # and emoticons that clean_text() removes. Only URLs are stripped.
+        sentiment = SENTIMENT_ANALYZER.polarity_scores(re.sub(r"http\S+", "", raw))
         processed.append({
             "id": post["id"],
             "title": post["title"],

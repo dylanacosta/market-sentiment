@@ -6,10 +6,6 @@ from plotly.subplots import make_subplots
 import glob
 import os
 from datetime import datetime
-import sys
-
-# Add the project root to Python path
-sys.path.append('/Users/dylanacosta/Desktop/Projects/market-sentiment')
 
 # Import analysis functions using importlib
 import importlib.util
